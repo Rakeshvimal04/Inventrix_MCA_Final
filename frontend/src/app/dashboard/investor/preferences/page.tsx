@@ -70,6 +70,7 @@ export default function Preferences() {
   const handleSubmit = async () => {
     const preferencesId = Math.floor(Math.random() * 1000000000);
     try {
+      // console.log("SUbmit detailed clicked")
       const preferenceData = {
         preferencesId,
         amountToInvest: investorInfo.amount,

@@ -1,18 +1,65 @@
-import { initializeApp } from "firebase/app";
+// import { initializeApp } from "firebase/app";
+// import { getAuth } from "firebase/auth";
+// import { getFirestore } from 'firebase/firestore';
+
+// const firebaseConfig = {
+// apiKey: "AIzaSyAnVGtSXtXkyzxooxhrjW84NLSzJtCsCzc",
+//     authDomain: "investrix-d1cb4.firebaseapp.com",
+//     projectId: "investrix-d1cb4",
+//     storageBucket: "investrix-d1cb4.firebasestorage.app",
+//     messagingSenderId: "962901734016",
+//     appId: "1:962901734016:web:ca330cfe407c619d8eec65",
+//     // measurementId: "G-98FDPZQ55X"
+// };
+
+// const app = initializeApp(firebaseConfig);
+// const auth = getAuth(app);
+// const db = getFirestore(app);
+
+// export  {auth ,  db};
+
+
+
+// import { initializeApp, getApps, getApp } from "firebase/app";
+// import { getAuth } from "firebase/auth";
+// import { getFirestore } from 'firebase/firestore';
+
+// const firebaseConfig = {
+//     apiKey: "AIzaSyAnVGtSXtXkyzxooxhrjW84NLSzJtCsCzc",
+//     authDomain: "investrix-d1cb4.firebaseapp.com",
+//     projectId: "investrix-d1cb4",
+//     storageBucket: "investrix-d1cb4.firebasestorage.app",
+//     messagingSenderId: "962901734016",
+//     appId: "1:962901734016:web:ca330cfe407c619d8eec65",
+// };
+
+// // Next.js 15 / Turbopack Safe Initialization
+// const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+
+// const auth = getAuth(app);
+// const db = getFirestore(app);
+
+// export { auth, db };
+
+
+
+// src/lib/firebase.ts
+import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from 'firebase/firestore';
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+    apiKey: "AIzaSyAnVGtSXtXkyzxooxhrjW84NLSzJtCsCzc",
+    authDomain: "investrix-d1cb4.firebaseapp.com",
+    projectId: "investrix-d1cb4",
+    storageBucket: "investrix-d1cb4.firebasestorage.app",
+    messagingSenderId: "962901734016",
+    appId: "1:962901734016:web:ca330cfe407c619d8eec65",
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+// Singleton pattern: Check if app exists before initializing
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
-export  {auth ,  db};
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export default app;
